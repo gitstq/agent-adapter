@@ -1,0 +1,10 @@
+{
+  "name": "test-agent",
+  "instructions": "You are helpful",
+  "tools": [
+    {
+      "name": "search",
+      "description": "search"
+    }
+  ]
+}

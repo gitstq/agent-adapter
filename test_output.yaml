@@ -1,0 +1,11 @@
+_agent_adapter_meta:
+  converted_from: langchain
+  converted_to: claude_code
+  version: 1.0.0
+instructions: You are helpful
+name: test-agent
+tools:
+- description: search
+  name: search
+  parameters: {}
+  type: function

@@ -1,0 +1,50 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agent-adapter"
+version = "1.0.0"
+description = "Multi-framework AI Agent definition format converter - Claude Code, LangChain, CrewAI, OpenAI Agents SDK, AutoGen"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.10"
+authors = [{name = "gitstq", email = "gitstq@users.noreply.github.com"}]
+keywords = ["ai-agent","agent-converter","langchain","claude-code","crewai","autogen","openai-agents","mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pydantic>=2.0.0",
+    "click>=8.0.0",
+    "rich>=13.0.0",
+    "pyyaml>=6.0",
+    "toml>=0.10.0",
+]
+[project.optional-dependencies]
+web = ["fastapi>=0.100.0","uvicorn[standard]>=0.23.0"]
+dev = ["pytest>=7.0.0","pytest-cov>=4.0.0","ruff>=0.1.0"]
+all = ["agent-adapter[web,dev]"]
+[project.scripts]
+agent-adapter = "agent_adapter.cli:main"
+agent-adapter-web = "agent_adapter.web.server:main"
+[project.urls]
+Homepage = "https://github.com/gitstq/agent-adapter"
+Repository = "https://github.com/gitstq/agent-adapter"
+Issues = "https://github.com/gitstq/agent-adapter/issues"
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"
+[tool.ruff]
+line-length = 120
+target-version = "py310"
+select = ["E","F","W","I","N","UP","B","C4"]
+ignore = ["E501"]

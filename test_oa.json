@@ -1,0 +1,11 @@
+{
+  "name": "test-agent",
+  "instructions": "You are helpful",
+  "tools": [
+    {
+      "name": "search",
+      "description": "search"
+    }
+  ],
+  "model": "gpt-4o"
+}
